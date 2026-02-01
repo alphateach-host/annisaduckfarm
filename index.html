@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annisa Duck Farm</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f6f8f6;
+    color: #2d2d2d;
+    scroll-behavior: smooth;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1rem 2.5rem;
+    background: rgba(20,40,30,.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.brand img {
+    width: 42px;
+    border-radius: 16px;
+}
+
+.brand h1 {
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: .9rem;
+    opacity: .85;
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.burger span {
+    width: 26px;
+    height: 2px;
+    background: #fff;
+}
+
+@media (max-width: 599px) {
+    nav ul {
+        position: fixed;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 78px);
+        background: rgba(20,40,30,.95);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transform: translateY(-120%);
+        transition: .35s ease;
+    }
+
+    nav ul.active {
+        transform: translateY(0);
+    }
+
+    .burger {
+        display: flex;
+    }
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(245,193,108,.25), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(80,200,120,.25), transparent 40%),
+        linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+        url('https://images.unsplash.com/photo-1600180758890-6b94519f2c07')
+        center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140%;
+    height: 180px;
+    background: #f6f8f6;
+    border-radius: 100% 100% 0 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    letter-spacing: 3px;
+}
+
+.hero span {
+    display: block;
+    width: 90px;
+    height: 3px;
+    background: #f5c16c;
+    margin: 1.2rem auto;
+}
+
+.hero p {
+    letter-spacing: 1px;
+    font-weight: 300;
+    opacity: .9;
+}
+
+section {
+    padding: 110px 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title h3 {
+    font-size: 2rem;
+    color: #1f4f2e;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 220px;
+    gap: 1.5rem;
+}
+
+.bento-item {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(0,0,0,.12);
+}
+
+.bento-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.bento-item:hover img {
+    transform: scale(1.08);
+}
+
+.bento-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.45), transparent);
+}
+
+.bento-item span {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    color: #fff;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+.bento-large { grid-column: span 2; grid-row: span 2; }
+.bento-medium { grid-column: span 2; }
+
+@media (max-width: 992px) {
+    .bento-grid { grid-template-columns: repeat(2,1fr); }
+    .bento-large, .bento-medium { grid-column: span 1; grid-row: span 1; }
+}
+
+@media (max-width: 576px) {
+    .bento-grid { grid-template-columns: 1fr; }
+}
+
+form {
+    max-width: 600px;
+    margin: auto;
+    padding: 2.8rem;
+    border-radius: 20px;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 14px 35px rgba(0,0,0,.1);
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 1.2rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1f4f2e, #3b7a4f);
+    color: #fff;
+    cursor: pointer;
+}
+
+.map iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 18px;
+    border: none;
+}
+
+footer {
+    background:
+        radial-gradient(circle at top, rgba(245,193,108,.15), transparent 60%),
+        #14281e;
+    color: #fff;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.footer-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: 1rem;
+}
+
+.footer-brand img {
+    width: 36px;
+    border-radius: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">
+        <img src="https://res.cloudinary.com/dzxhnvu4a/image/upload/v1769935520/Annisa_Duck_Farm_nmw62u.jpg">
+        <h1>Annisa Duck Farm</h1>
+    </div>
+
+    <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#location">Location</a></li>
+    </ul>
+
+    <div class="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h2>Annisa Duck Farm</h2>
+        <span></span>
+        <p>Peternakan Bebek Modern dengan Mutu Telur Yang Telah Dipercayai Oleh +1.000 Konsumen.</p>
+    </div>
+</section>
+
+<section id="gallery">
+    <div class="section-title">
+        <h3>Gallery Pternakan</h3>
+    </div>
+
+    <div class="bento-grid">
+        <div class="bento-item bento-large">
+            <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b">
+            <span>Peternakan</span>
+        </div>
+        <div class="bento-item bento-medium">
+            <img src="https://images.unsplash.com/photo-1600180758890-6b94519f2c07">
+            <span>Lingkungan</span>
+        </div>
+        <div class="bento-item bento-medium">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5">
+            <span>Perawatan</span>
+        </div>
+        <div class="bento-item">
+            <img src="https://images.unsplash.com/photo-1604908554161-6c1e9b65b38a">
+            <span>Produk Telur</span>
+        </div>
+        <div class="bento-item">
+            <img src="https://images.unsplash.com/photo-1604908554161-6c1e9b65b38a">
+            <span>Distribusi</span>
+        </div>
+    </div>
+</section>
+
+<section id="order">
+    <div class="section-title">
+        <h3>Form Pemesanan</h3>
+    </div>
+    <form id="orderForm">
+        <input type="text" id="name" placeholder="Nama Lengkap" required>
+        <input type="tel" id="phone" placeholder="Nomor WhatsApp" required>
+        <input type="number" id="qty" placeholder="Kuantitas Pesanan" required>
+        <textarea id="note" rows="4" placeholder="Catatan Tambahan"></textarea>
+        <button type="submit">Kirim Pesanan</button>
+    </form>
+</section>
+
+<section id="location">
+    <div class="section-title">
+        <h3>Lokasi Peternakan</h3>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1381.899343915677!2d119.55152327557344!3d-3.905197788979897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d95afb1fac1134b%3A0x3889781f5fbc24a5!2sAnnisa%20Duck%20Farm!5e0!3m2!1sid!2sid!4v1769936299846!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-brand">
+        <img src="https://res.cloudinary.com/dzxhnvu4a/image/upload/v1769935520/Annisa_Duck_Farm_nmw62u.jpg">
+        <span>Annisa Duck Farm</span>
+    </div>
+    <p>© 2026 Annisa Duck Farm • All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+}
+</script>
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name  = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const qty   = document.getElementById("qty").value;
+    const note  = document.getElementById("note").value || "-";
+
+    const message = `
+📦 *PESANAN TELUR BEBEK*
+━━━━━━━━━━━━━━
+🏡 *Annisa Duck Farm*
+
+👤 Nama: ${name}
+📱 WhatsApp: ${phone}
+🥚 Jumlah Telur: ${qty} butir
+📝 Catatan: ${note}
+
+🙏 Mohon konfirmasi ketersediaan & harga
+Terima kasih
+`;
+
+    const whatsappURL =
+        "https://wa.me/6282124521371?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+});
+</script>
+</body>
+</html>
